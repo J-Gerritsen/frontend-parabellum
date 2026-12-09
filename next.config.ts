@@ -15,6 +15,19 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async rewrites() {
+    const backendUrl = process.env.LARAVEL_API_URL;
+    return [
+      {
+        source: "/api/:path*",
+        destination: `${backendUrl}/api/:path*`,
+      },
+      {
+        source: "/sanctum/:path*",
+        destination: `${backendUrl}/sanctum/:path*`,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
